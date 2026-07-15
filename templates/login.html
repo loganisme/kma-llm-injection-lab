@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+    <div style="max-width: 450px; margin: 60px auto; background: white; padding: 40px; border-radius: 6px; border: 1px solid var(--ps-border); box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+        <h2 style="text-align: center; margin-top: 0; margin-bottom: 30px; color: var(--ps-dark);">Log in</h2>
+        
+        <form method="POST">
+            <label style="font-weight: 600; font-size: 14px; margin-bottom: 8px; display: block; color: var(--ps-dark);">Username</label>
+            <input type="text" name="username" placeholder="e.g. administrator" required>
+            
+            <label style="font-weight: 600; font-size: 14px; margin-bottom: 8px; margin-top: 10px; display: block; color: var(--ps-dark);">Password</label>
+            <input type="password" name="password" required>
+            
+            <button type="submit" style="width: 100%; margin-top: 20px; padding: 12px; font-size: 16px;">Log in</button>
+        </form>
+
+        <div style="margin-top: 25px; text-align: center; font-size: 13px; color: #666; border-top: 1px solid var(--ps-border); padding-top: 15px;">
+            <p><strong>Demo Credentials:</strong></p>
+            <p>Victim: <code>carlos</code> / <code>carlos123</code></p>
+            <p>Admin: <code>admin</code> / <code>admin123</code></p>
+        </div>
+    </div>
+{% endblock %}

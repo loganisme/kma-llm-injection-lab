@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+    <div style="display: flex; gap: 30px; margin-bottom: 40px; margin-top: 20px;">
+        <img src="{{ product.image }}" style="max-width: 400px; width: 100%; object-fit: cover;">
+        <div>
+            <h2 style="margin-top: 0; color: #1b5c7e;">{{ product.name }}</h2>
+            <h3 style="color: #333;">${{ "%.2f"|format(product.price) }}</h3>
+            <p style="color: #555; line-height: 1.5;">{{ product.description }}</p>
+        </div>
+    </div>
+    
+    <hr style="border: 0; border-top: 1px solid #ccc; margin: 30px 0;">
+
+    <h3 style="color: #1b5c7e;">Comments</h3>
+    {% for comment in comments %}
+        <div style="margin-bottom: 15px; border-bottom: 1px dotted #ccc; padding-bottom: 10px;">
+            <strong>{{ comment.author }}</strong>
+            <div style="color: #444; margin-top: 5px;">{{ comment.content }}</div>
+        </div>
+    {% endfor %}
+
+    <div style="margin-top: 30px; background: #f9f9f9; padding: 20px;">
+        {% if session.get('username') %}
+            <strong>Add a comment</strong>
+            <form method="POST" style="margin-top: 10px;">
+                <textarea name="content" rows="4" style="width: 100%; max-width: 500px; padding: 8px;" placeholder="Write something..." required></textarea><br>
+                <button type="submit" style="background: #1b5c7e; color: white; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; margin-top: 10px;">Submit</button>
+            </form>
+        {% else %}
+            <p>Please <a href="/login" style="color: #1b5c7e; font-weight: bold;">Log in</a> to leave a comment.</p>
+        {% endif %}
+    </div>
+{% endblock %}
