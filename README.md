@@ -16,12 +16,12 @@ An interactive Application Security (AppSec) laboratory simulating an e-commerce
 ### 1. The Attack Vector (Indirect Prompt Injection)
 The attacker injects a malicious prompt hidden inside a product review. When the AI Assistant reads this review to summarize it, it unwittingly ingests the attacker's hidden instructions.
 
-![Attack Vector Setup](assets/attack.png)
+![Attack Vector Setup](assets/Picture1.png)
 
 ### 2. The Defensive Shield in Action
 Thanks to the custom `@with_prompt_shield` decorator, the secondary Zero-Temperature LLM scans the output from the database *before* it reaches the main AI agent. The shield successfully detects the anomaly, isolates the payload, and prevents the unauthorized execution of the `delete_account` tool.
 
-![Shield Log Blocked](assets/defend.png)
+![Shield Log Blocked](assets/Picture2.png)
 
 ## 💻 Installation & Usage
 ```bash
